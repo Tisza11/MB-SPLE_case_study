@@ -1,2 +1,57 @@
 # MB-SPLE_case_study
-This is the repository for the case study of my thesis: Assessment of Model-Based Product Line Engineering tools and methodologies
+
+This repository contains the case study for my thesis,
+*Assessment of Model-Based Product Line Engineering Tools and Methodologies*.
+
+## Case-study scope
+
+This case study covers an Adaptive Cruise Control (ACC) product line for
+longitudinal speed and following-distance control. It defines four reference
+configurations: P1 Highway, P2 Traffic, P3 Fusion, and P4 Connected.
+
+The case study focuses on deriving product-specific structural models.
+Lane centering and curve adaptation are potential extensions beyond the
+current scope.
+
+## Common core and variability
+
+All configurations share cruise control, distance keeping, driver override,
+input validation, ACC state supervision, instrument cluster status, and
+acoustic warnings. The ACC computes the following-distance reference internally
+and sends a speed reference to the vehicle platform when longitudinal control
+is active.
+
+Configurations can differ in their sensors and ECU, operating speed range,
+Stop & Go and restart behavior, diagnostics, driver displays and warnings,
+event logging, and over-the-air updates. Configurations with haptic warnings
+signal an interruption through steering-wheel vibration.
+
+## Reference configurations
+
+The four configurations illustrate how different products can be derived
+from shared model assets and derivation rules.
+
+| Configuration | Focus | Expected result in the derived model |
+| --- | --- | --- |
+| P1 Highway | Highway cruise control | The active operating range is 8–36 m/s. The model has no `StopGoCoordinator`. |
+| P2 Traffic | Stop & Go with manual restart | The model includes a `StopGoCoordinator` with `restartPolicy = ManualConfirm`. |
+| P3 Fusion | Radar and camera sensing with channel-specific diagnostics | The model includes radar and camera adapters and a `HighPerfECU`. In this reference configuration, `EnhancedDiag` is bound to `cameraFront`. |
+| P4 Connected | Integration with an external update service | The model includes an `UpdateManager` connected to the external update service, along with the required `EventRecorder`. |
+
+## Planned outputs
+
+Each reference configuration is expected to yield a SysML v2 structural
+product model, a structural view, and accompanying documentation. The
+evaluation will check the expected components, parameter values, and bindings
+in the derived models.
+
+The requirements and reference configurations are defined in the
+[ACC Product Line Baseline Specification](docs/ACC_Product_Line_Baseline_Specification.md),
+version 0.7.
+
+## Abbreviations
+
+- **ACC** — Adaptive Cruise Control
+- **ECU** — Electronic Control Unit
+- **MB-SPLE** — Model-Based Software Product Line Engineering
+- **SysML** — Systems Modeling Language
