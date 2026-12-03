@@ -13,6 +13,22 @@ The case study focuses on deriving product-specific structural models.
 Lane centering and curve adaptation are potential extensions beyond the
 current scope.
 
+## D2 – Domain models and model exchange
+
+D2 defines the shared ACC domain concepts in SysML v2 and the EMF
+schemas for domain data, feature bindings, product models, and rule
+decisions.
+
+For P3 Fusion, an Epsilon script reads the SysML v2 domain model and
+generates an EMF/XMI representation. A second script compares the two
+sensor channels with a manually prepared reference model.
+
+See [Model mapping and verification](docs/mapping.md) for the mapping,
+execution order, and expected results.
+
+Import this repository as an existing Eclipse project and import
+`sysml.library` as a separate project in the same workspace.
+
 ## Common core and variability
 
 All configurations share cruise control, distance keeping, driver override,

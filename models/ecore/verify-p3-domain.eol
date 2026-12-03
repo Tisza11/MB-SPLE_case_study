@@ -1,0 +1,28 @@
+var manualVehicles = Manual!VehicleContext.all;
+var generatedVehicles = Generated!VehicleContext.all;
+
+if (manualVehicles.size() != 1 or generatedVehicles.size() != 1) {
+    throw "Expected one VehicleContext in each model.";
+}
+
+var expectedChannels = manualVehicles.first().sensorChannels;
+var actualChannels = generatedVehicles.first().sensorChannels;
+
+if (expectedChannels.size() != 2 or actualChannels.size() != 2) {
+    throw "Expected two channels in each P3 model.";
+}
+
+for (expected in expectedChannels) {
+    var matches = actualChannels.select(c | c.channelId == expected.channelId);
+    if (matches.size() != 1) {
+        throw "Expected exactly one generated channel for " + expected.channelId;
+    }
+
+    var actual = matches.first();
+    if (actual.kind.getLiteral() != expected.kind.getLiteral()
+        or actual.supportsConfidence != expected.supportsConfidence) {
+        throw "Attribute mismatch for " + expected.channelId;
+    }
+}
+
+"PASS: Both P3 channels match the manual reference.".println();

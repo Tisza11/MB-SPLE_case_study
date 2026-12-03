@@ -1,0 +1,59 @@
+for (vehicle in ACC!VehicleContext.all) {
+    for (channel in vehicle.sensorChannels) {
+        (channel.channelId + " | " + channel.kind + " | " +
+            channel.supportsConfidence).println();
+    }
+}
+
+var xmi = ACC.resource;
+var sysmlUri = xmi.getURI().trimSegments(2)
+    .appendSegment("sysml").appendSegment("P3.domain.sysml");
+var sysml = xmi.getResourceSet().getResource(sysmlUri, true);
+
+sysml.getErrors().println();
+
+var sourceVehicle = sysml.getContents().asSequence()
+    .closure(e | e.eContents())
+    .selectOne(e | e.eClass().getName() == "PartUsage"
+        and e.getDeclaredName() == "vehicle");
+
+var outVehicle = new Generated!VehicleContext;
+
+for (channel in sourceVehicle.getOwnedFeature()
+        .select(f | f.eClass().getName() == "PartUsage")) {
+    var values = new Map;
+
+    for (field in channel.getOwnedFeature()
+            .select(f | f.eClass().getName() == "AttributeUsage")) {
+        var name = field.getOwnedRedefinition().first()
+            .getRedefinedFeature().getDeclaredName();
+        var expression = field.eContents()
+            .selectOne(e | e.eClass().getName() == "FeatureValue")
+            .eContents().first();
+
+        if (expression.eClass().getName() == "FeatureReferenceExpression") {
+            values.put(name, expression.getReferent().getName());
+        } else {
+            values.put(name, expression.eGet(
+                expression.eClass().getEStructuralFeature("value")));
+        }
+    }
+
+    ("SysML | " + values.get("channelId") + " | " +
+        values.get("kind") + " | " + values.get("supportsConfidence")).println();
+    var outChannel = new Generated!SensorChannel;
+	outChannel.channelId = values.get("channelId");
+	outChannel.supportsConfidence = values.get("supportsConfidence");
+	
+	var kindType = outChannel.eClass().getEStructuralFeature("kind").getEType();
+	var kindLiteral = kindType.getEEnumLiteralByLiteral(values.get("kind"));
+	
+	if (kindLiteral.isUndefined()) {
+	    throw "Unknown sensor kind: " + values.get("kind");
+	}
+	
+	outChannel.kind = kindLiteral.getInstance();
+	outVehicle.sensorChannels.add(outChannel);
+}
+
+Generated.resource.save(Map{"SCHEMA_LOCATION" = true});
