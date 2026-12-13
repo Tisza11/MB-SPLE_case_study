@@ -1,0 +1,20 @@
+{
+  "parameter": "RestartPolicy",
+  "rules": [
+    {
+      "id": "C05",
+      "when": { "StopAndGo": false },
+      "value": "None"
+    },
+    {
+      "id": "C06",
+      "when": { "StopAndGo": true, "AutoResume": false },
+      "value": "ManualConfirm"
+    },
+    {
+      "id": "C07",
+      "when": { "AutoResume": true },
+      "value": "AutoWindowThenConfirm"
+    }
+  ]
+}

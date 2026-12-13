@@ -1,0 +1,39 @@
+<cm:consulmodel xmlns:cm="http://www.pure-systems.com/consul/model" cm:id="iK9Eua5EJASo5bJOx" cm:version="1.8" cm:type="ps:ccfm">
+  <cm:head>
+    <cm:properties>
+      <cm:property cm:id="iMYJsnjllLVwA4qRO" cm:type="ps:string" cm:invisible="true" cm:name="ps:name">
+        <cm:constant cm:id="iw8UYZvE_WhZ5_Hpf" cm:type="ps:string">ACCVariabilityFamily</cm:constant>
+      </cm:property>
+      <cm:property cm:id="iBCBNwWIYLCPFpIkz" cm:type="ps:string" cm:fixed="true" cm:name="ps:author">
+        <cm:constant cm:id="iXSIYxmc067Hl7_QL" cm:type="ps:string">maros</cm:constant>
+      </cm:property>
+      <cm:property cm:id="isvGY6pO8OcVgEMxY" cm:type="ps:string" cm:invisible="true" cm:name="ps:version">
+        <cm:constant cm:id="ipBJi9bp9n3d-qREU" cm:type="ps:string">1.0</cm:constant>
+      </cm:property>
+      <cm:property cm:id="i2zO8nyh4LD2V2kox" cm:type="ps:datetime" cm:invisible="true" cm:name="ps:created">
+        <cm:constant cm:id="icjjpvQRrNQ-6aNks" cm:type="ps:datetime">2026-12-10T23:22:01.814Z</cm:constant>
+      </cm:property>
+      <cm:property cm:id="iJxv0Tn3Fm374T3za" cm:type="ps:mimetype" cm:invisible="true" cm:name="ps:DescriptionType">
+        <cm:constant cm:id="iK1AOeURMGhWf6wuc" cm:type="ps:mimetype">text/html</cm:constant>
+      </cm:property>
+    </cm:properties>
+  </cm:head>
+  <cm:elements cm:rootid="ihEdyjny14X9hwSIu">
+    <cm:element cm:id="ihEdyjny14X9hwSIu" cm:name="ACCVariabilityFamily" cm:type="ps:family" cm:class="ps:family" cm:default="on">
+      <cm:properties>
+        <cm:property cm:id="iRGjPPRuAU4aXB7zK" cm:type="ps:string" cm:fixed="true" cm:readonly="true" cm:name="ps:Source">
+          <cm:constant cm:id="iSuOR3D1XpValaFvj" cm:type="ps:string">maros</cm:constant>
+        </cm:property>
+        <cm:property cm:id="iOPgaqPpclUGuEfCy" cm:type="ps:datetime" cm:fixed="true" cm:readonly="true" cm:name="ps:Created">
+          <cm:constant cm:id="iyxFWovMNTGpt-zDQ" cm:type="ps:datetime">2026-12-10T23:22:01.814Z</cm:constant>
+        </cm:property>
+        <cm:property cm:id="ikH0b7YZQMaRVIiCu" cm:type="ps:string" cm:fixed="true" cm:readonly="true" cm:name="ps:ChangedBy">
+          <cm:constant cm:id="iYpyF1c3qGtCMFiii" cm:type="ps:string">maros</cm:constant>
+        </cm:property>
+        <cm:property cm:id="iuwhYPGWW5l3w2L3G" cm:type="ps:datetime" cm:fixed="true" cm:readonly="true" cm:name="ps:Changed">
+          <cm:constant cm:id="iIvys7-h-bdSnE8eZ" cm:type="ps:datetime">2026-12-10T23:22:01.814Z</cm:constant>
+        </cm:property>
+      </cm:properties>
+    </cm:element>
+  </cm:elements>
+</cm:consulmodel>

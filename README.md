@@ -29,6 +29,30 @@ execution order, and expected results.
 Import this repository as an existing Eclipse project and import
 `sysml.library` as a separate project in the same workspace.
 
+## D3 — Feature model and reference configurations
+
+`ACCVariability.xfm` defines the common and variable ACC features and their
+cross-tree constraints. Four pure::variants Variant Description Models
+(`P1.vdm` to `P4.vdm`) record the feature selections for the reference profiles.
+
+The `RadarCamera` feature requires `HighPerfECU` (C01). With Auto Resolve
+disabled, changing the sensor selection from `RadarOnly` to `RadarCamera`
+while keeping `StandardECU` and `StandardDiag` changed the evaluation result
+from valid to invalid.
+
+`parameter_rules.json` defines how to derive `RestartPolicy` from the
+`StopAndGo` and `AutoResume` selections of a valid configuration.
+
+| Reference profile | StopAndGo | AutoResume | Expected RestartPolicy |
+| --- | --- | --- | --- |
+| P1 Highway | No | No | `None` |
+| P2 Traffic | Yes | No | `ManualConfirm` |
+| P3 Fusion | Yes | No | `ManualConfirm` |
+| P4 Connected | Yes | Yes | `AutoWindowThenConfirm` |
+
+The two feature selections were checked in each reference configuration,
+and manual application of rules C05–C07 yielded the four values shown above.
+
 ## Common core and variability
 
 All configurations share cruise control, distance keeping, driver override,
