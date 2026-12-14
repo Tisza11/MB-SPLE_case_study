@@ -82,6 +82,18 @@ The review traced the data to the monitor input. Within the inspected
 monitor definition, no element was found that compares the value with the
 `0.7` threshold or emits the channel-specific record required by `ACC-18`.
 
+## D5 — P3 diagnostic monitor derivation
+
+`rules.etl` created one `ChannelMonitor` per sensor channel in the P3 domain
+model. Binding `B0` in `P3.bindings.xmi` selected `cameraFront` for the
+confidence check with a threshold of `0.7`. The `radarFront` monitor had
+the check disabled and its threshold unset. The product ID and diagnostic
+feature selection were supplied manually for this trial.
+
+`product_validation.evl` reported zero violations for `P3.product.xmi`.
+Changing only the camera threshold to `0.8` in a copy produced exactly
+one `P3CameraConfidence` violation.
+
 ## Common core and variability
 
 All configurations share cruise control, distance keeping, driver override,

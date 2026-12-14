@@ -1,0 +1,47 @@
+pre {
+    // Explicit inputs for the first P3 trial.
+    var productId = "P3";
+    var selectedDiagnostic = "EnhancedDiag";
+    var confidenceThreshold = 0.7d;
+
+    var bindingSets = Bindings!BindingSet.all;
+    if (Domain!VehicleContext.all.size() != 1 or bindingSets.size() != 1) {
+        throw "Expected one VehicleContext and one BindingSet.";
+    }
+
+    var enhancedBindings = bindingSets.first().bindings.select(
+        b | b.featureId == "EnhancedDiag"
+    );
+}
+
+rule VehicleContextToProduct
+    transform vehicle : Domain!VehicleContext
+    to product : Product!ACCProduct {
+
+    product.productId = productId;
+
+    for (channel in vehicle.sensorChannels) {
+        product.channelMonitors.add(
+            channel.equivalent("SensorChannelToMonitor")
+        );
+    }
+}
+
+rule SensorChannelToMonitor
+    transform channel : Domain!SensorChannel
+    to monitor : Product!ChannelMonitor {
+
+    monitor.channelId = channel.channelId;
+    monitor.monitorId = "monitor-" + channel.channelId;
+
+    monitor.confidenceCheckEnabled = selectedDiagnostic == "EnhancedDiag"
+        and enhancedBindings.exists(b | b.targetChannelId == channel.channelId);
+
+    if (monitor.confidenceCheckEnabled) {
+        monitor.threshold = confidenceThreshold;
+    }
+}
+
+post {
+    Product.resource.save(Map{"SCHEMA_LOCATION" = true});
+}

@@ -1,0 +1,43 @@
+pre {
+    if (Product!ACCProduct.all.size() != 1) {
+        throw "Expected exactly one ACCProduct in the P3 output.";
+    }
+}
+
+context Product!ACCProduct {
+
+    constraint P3ProductId {
+        check : self.productId == "P3"
+        message : "Expected productId P3, found " + self.productId
+    }
+
+    constraint P3ChannelCoverage {
+        check {
+            var ids = self.channelMonitors.collect(m | m.channelId);
+            return ids.size() == 2
+                and ids.includes("cameraFront")
+                and ids.includes("radarFront");
+        }
+        message : "P3 must contain one cameraFront monitor and one radarFront monitor."
+    }
+}
+
+context Product!ChannelMonitor {
+
+    constraint MonitorIdMatchesChannel {
+        check : self.monitorId == ("monitor-" + self.channelId)
+        message : "Unexpected monitorId for channel " + self.channelId
+    }
+
+    constraint P3CameraConfidence {
+        guard : self.channelId == "cameraFront"
+        check : self.confidenceCheckEnabled and self.threshold == 0.7d
+        message : "P3 cameraFront must have confidence checking enabled with threshold 0.7."
+    }
+
+    constraint P3RadarBasicValidation {
+        guard : self.channelId == "radarFront"
+        check : not self.confidenceCheckEnabled and self.threshold.isUndefined()
+        message : "P3 radarFront must have confidence checking disabled and no threshold."
+    }
+}

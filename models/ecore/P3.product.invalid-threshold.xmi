@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="ASCII"?>
+<product:ACCProduct xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:product="urn:mb-sple:acc:product" xsi:schemaLocation="urn:mb-sple:acc:product Product.ecore" productId="P3">
+  <channelMonitors monitorId="monitor-radarFront" channelId="radarFront"/>
+  <channelMonitors monitorId="monitor-cameraFront" channelId="cameraFront" confidenceCheckEnabled="true" threshold="0.8"/>
+</product:ACCProduct>
