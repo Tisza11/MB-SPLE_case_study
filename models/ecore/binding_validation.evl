@@ -1,0 +1,55 @@
+pre {
+    var vehicles = Domain!VehicleContext.all;
+    var bindingSets = Bindings!BindingSet.all;
+
+    if (vehicles.size() != 1 or bindingSets.size() != 1) {
+        throw "Expected one VehicleContext and one BindingSet.";
+    }
+
+    var channels = vehicles.first().sensorChannels;
+    var selectedDiagnostic = "EnhancedDiag"; // D4 test input
+}
+
+context Bindings!BindingSet {
+
+	constraint C08 {
+	    guard : selectedDiagnostic == "EnhancedDiag"
+	    check : self.bindings.exists(b | b.featureId == "EnhancedDiag")
+	    message : "C08: EnhancedDiag requires at least one channel binding."
+	}
+	
+	constraint C09 {
+	    guard : selectedDiagnostic == "StandardDiag"
+	    check : self.bindings.select(b | b.featureId == "EnhancedDiag").isEmpty()
+	    message : "C09: StandardDiag requires zero EnhancedDiag channel bindings."
+	}
+	
+    constraint C_ED {
+        check : self.enhancedDiagErrors().isEmpty()
+        message : "C_ED: " + self.enhancedDiagErrors().concat("; ")
+    }
+}
+
+operation Bindings!BindingSet enhancedDiagErrors() {
+    var errors = new Sequence;
+    var seenTargetIds = new Set;
+
+    for (binding in self.bindings.select(b | b.featureId == "EnhancedDiag")) {
+        var targetId = binding.targetChannelId;
+        var targets = channels.select(c | c.channelId == targetId);
+
+        if (targets.size() != 1) {
+            errors.add("Expected exactly one channel with ID " + targetId
+                + ", found " + targets.size());
+        } else if (not targets.first().supportsConfidence) {
+            errors.add("Channel does not support confidence: " + targetId);
+        }
+
+        if (seenTargetIds.includes(targetId)) {
+            errors.add("Duplicate EnhancedDiag binding for channel: " + targetId);
+        }
+        seenTargetIds.add(targetId);
+    }
+
+    return errors;
+}

@@ -53,6 +53,35 @@ from valid to invalid.
 The two feature selections were checked in each reference configuration,
 and manual application of rules C05–C07 yielded the four values shown above.
 
+## D4 and ARCH — Binding validation and shared architecture
+
+`binding_constraints.json` defines the binding rules for `EnhancedDiag`.
+The EVL checks in `binding_validation.evl` accepted the P3 camera binding
+and reported a capability violation for the radar binding. The binding
+count checks also distinguished an empty binding set under `EnhancedDiag`
+from the same binding set under `StandardDiag`. The diagnostic feature
+selection was supplied manually for these checks.
+
+`read-acc-assets.eol` projects the part definitions from `ACC_assets.sysml`
+into a typed catalog, `ACC_assets.xmi`, using `ACCAssets.ecore`. The saved
+catalog contains nine qualified names. Each of the seven asset references
+in `feature_asset_map.json` resolves to exactly one catalog entry.
+The SysML model also records the ports and their connection for the P3
+camera diagnostics review.
+
+### P3 camera diagnostics — scenario-based architecture review
+
+In `P3.samples.sysml`, the sample refers to `cameraFront` and has a
+`confidence` value of `0.3`. The channel supports confidence and its
+identifier matches the target of binding `B0` in `P3.bindings.xmi`.
+
+In `ACC_assets.sysml`, both ends of the connection from `source.sampleOut`
+to `monitor.sampleIn` resolved. The receiving port accepts `SensorSample`,
+which provides both the confidence value and the source-channel reference.
+The review traced the data to the monitor input. Within the inspected
+monitor definition, no element was found that compares the value with the
+`0.7` threshold or emits the channel-specific record required by `ACC-18`.
+
 ## Common core and variability
 
 All configurations share cruise control, distance keeping, driver override,

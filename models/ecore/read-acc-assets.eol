@@ -1,0 +1,48 @@
+var output = Assets.resource;
+var sourceUri = output.getURI().trimSegments(2)
+    .appendSegment("sysml").appendSegment("ACC_assets.sysml");
+
+var source = output.getResourceSet().getResource(sourceUri, true);
+if (not source.getErrors().isEmpty()) {
+    throw "Cannot read ACC_assets.sysml: " + source.getErrors();
+}
+
+var roots = source.getContents().asSequence();
+var elements = roots + roots.closure(e | e.eContents());
+var packages = elements.asSet().select(e |
+    e.eClass().getName() == "Package" and e.getDeclaredName() == "ACCAssets");
+
+if (packages.size() != 1) {
+    throw "Expected one ACCAssets package, found " + packages.size();
+}
+
+var assetPackage = packages.first();
+var parts = assetPackage.getOwnedMember().select(e |
+    e.eClass().getName() == "PartDefinition");
+
+if (parts.isEmpty()) {
+    throw "No part definitions found in package ACCAssets.";
+}
+
+var catalog = new Assets!AssetCatalog;
+var seenNames = new Set;
+
+for (part in parts) {
+    var name = part.getDeclaredName();
+    if (name.isUndefined() or name == "") {
+        throw "Unnamed part definition in ACCAssets.";
+    }
+
+    var qualifiedName = assetPackage.getDeclaredName() + "::" + name;
+    if (seenNames.includes(qualifiedName)) {
+        throw "Duplicate asset name: " + qualifiedName;
+    }
+    seenNames.add(qualifiedName);
+
+    var definition = new Assets!AssetDefinition;
+    definition.qualifiedName = qualifiedName;
+    catalog.definitions.add(definition);
+}
+
+output.save(Map{"SCHEMA_LOCATION" = true});
+("Saved ACC_assets.xmi | part definitions: " + catalog.definitions.size()).println();

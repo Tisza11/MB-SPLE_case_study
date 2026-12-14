@@ -1,0 +1,24 @@
+{
+  "bindingFeature": "EnhancedDiag",
+  "targetType": "SensorChannel",
+  "constraints": [
+    {
+      "id": "C08",
+      "whenSelected": "EnhancedDiag",
+      "minBindings": 1
+    },
+    {
+      "id": "C09",
+      "whenSelected": "StandardDiag",
+      "maxBindings": 0
+    },
+    {
+      "id": "C_ED",
+      "targetMustResolveInProduct": true,
+      "requiredTargetProperties": {
+        "supportsConfidence": true
+      },
+      "uniqueFeatureTargetPairs": true
+    }
+  ]
+}

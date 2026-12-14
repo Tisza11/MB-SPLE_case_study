@@ -1,0 +1,13 @@
+{
+  "alwaysPresent": [
+    "ACCAssets::ACCController",
+    "ACCAssets::Monitor",
+    "ACCAssets::HMI"
+  ],
+  "whenFeatureSelected": [
+    { "feature": "StopAndGo",     "asset": "ACCAssets::StopGo" },
+    { "feature": "RadarCamera",   "asset": "ACCAssets::Fusion" },
+    { "feature": "EventRecorder", "asset": "ACCAssets::Recorder" },
+    { "feature": "OTAUpdate",     "asset": "ACCAssets::Update" }
+  ]
+}

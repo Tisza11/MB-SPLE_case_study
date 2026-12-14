@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="ASCII"?>
+<accassets:AssetCatalog xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accassets="urn:acc:assets" xsi:schemaLocation="urn:acc:assets ACCAssets.ecore">
+  <definitions qualifiedName="ACCAssets::ACCController"/>
+  <definitions qualifiedName="ACCAssets::Monitor"/>
+  <definitions qualifiedName="ACCAssets::SensorSampleSource"/>
+  <definitions qualifiedName="ACCAssets::ChannelMonitoringPath"/>
+  <definitions qualifiedName="ACCAssets::HMI"/>
+  <definitions qualifiedName="ACCAssets::StopGo"/>
+  <definitions qualifiedName="ACCAssets::Fusion"/>
+  <definitions qualifiedName="ACCAssets::Recorder"/>
+  <definitions qualifiedName="ACCAssets::Update"/>
+</accassets:AssetCatalog>
