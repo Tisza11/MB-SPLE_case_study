@@ -276,7 +276,22 @@ The requirements below define the acceptance criteria for derivation.
 | `DER-07` | When a requirement applicability predicate evaluates to true, the derivation system SHALL include that requirement in the product documentation independently of the product ID. |
 | `DER-08` | When any mandatory output check fails, the derivation system SHALL mark the run as failed and keep its outputs outside the accepted-product directory. |
 
-The case-study outputs are a SysML v2 model that can be read back in the native tool, a structural view and documentation generated from the model, and a trace record. Assess parsing, binding predicate evaluation, and vehicle-level requirement satisfaction separately. DER-02 and DER-03 require evidence of executed derivation and model-based documentation.
+The case-study outputs are a SysML v2 model that can be read back in the native tool, a structural view and documentation generated from the model, and a trace record. Assess parsing, binding predicate evaluation, and vehicle-level requirement satisfaction separately.
+
+### Observed verification status
+
+The following table compares each derivation requirement with the evidence obtained for the four reference products. Each assessment identifies what was checked and how far the result supports the requirement.
+
+| Requirement | Assessment | Evidence and scope |
+| --- | --- | --- |
+| `DER-01` | Verified for the inspected structural decisions in P1–P4. | All four profiles produced a structural product model. SysML v2 read-back checks confirmed the expected modules, monitor settings, speed limits, restart policy and HMI structure. Coverage of every mandatory variation point for arbitrary valid inputs remains open. |
+| `DER-02` | Partially verified. | The product traces record the origins of channel monitors, selected architecture modules and restart policies. For example, the P3 camera monitor can be traced to `cameraFront`, binding `B0`, the monitor transformation rule and `ACC-18`. Element-level trace coverage remains incomplete for HMI parts and endpoints. |
+| `DER-03` | Verified for P1–P4 with requirement-to-binding references. | Each product XMI supplied the data for its HTML report and SVG structural view. The outputs were checked for selected features, derived parameters, applicable requirement IDs and product structure. For P3 and P4, the report also identifies `B0` and `cameraFront` alongside `ACC-18`. Broader element-level provenance is assessed under `DER-02`. |
+| `DER-04` | Partially verified. | An invalid P3 binding caused the Ant workflow to stop at `validate-bindings`, before transformation. A separate pure::variants trial rejected an invalid feature configuration. End-to-end rejection before publication was demonstrated for the binding failure; equivalent feature- and domain-failure runs remain unverified. |
+| `DER-05` | Verified in the P1–P4 restoration experiment. | After the shared threshold was restored to `0.7` and all four profiles were regenerated, the recorded SHA-256 values matched the baseline for the transformation file and all 16 product outputs. The run records captured profile-input hashes retrospectively, which limits the evidence for input identity across runs. |
+| `DER-06` | Partially supported; the missing-mapping case remains unverified. | The asset resolver reports an error if a mapping names an asset that does not resolve to exactly one catalog entry. A missing mapping rule for a selected feature or valid binding is a distinct failure case. No recorded trial demonstrates rejection before publication for that case. |
+| `DER-07` | Verified for the implemented predicates and P1–P4. | The resolver evaluates the applicability predicates from the baseline using feature selections and local bindings. The resulting reports contain 18, 25, 27 and 31 applicable ACC requirements for P1 through P4, respectively. Inspection of the resolver confirmed that applicability is determined independently of the product ID. |
+| `DER-08` | Output error detection demonstrated; publication handling remains unverified. | Product validation detected the deliberately incorrect P3 camera threshold of `0.8`. The trial did not establish that a failed mandatory output check marks the entire run as failed and keeps its outputs outside the accepted-product directory. |
 
 ## 11. References, revision history, and notation
 
