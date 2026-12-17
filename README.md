@@ -115,7 +115,7 @@ signal an interruption through steering-wheel vibration.
 
 ## Reference configurations
 
-The table summarizes the architectural expectations in the baseline for each profile. The generated structures and observed checks are described separately below.
+The four reference configurations illustrate different needs within the same ACC product line. P1 Highway supports motorway driving, where the driver wants to maintain a set speed and following distance. P2 Traffic addresses stop-and-go traffic, where the vehicle may come to a standstill and the driver confirms restart. P3 Fusion addresses the need to monitor camera data quality in a vehicle equipped with both radar and a front camera. P4 Connected represents a vehicle that supports remote software updates and records update-related events. The table below links each use case to its expected structural result.
 
 | Configuration | Focus | Expected result in the derived model |
 | --- | --- | --- |
