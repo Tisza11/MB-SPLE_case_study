@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>P1 ACC product documentation</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 54rem; margin: 2rem auto; padding: 0 1rem; }
+    table { border-collapse: collapse; }
+    th, td { padding: .35rem .8rem; border: 1px solid #bbb; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>P1 ACC product documentation</h1>
+  <p>Source model: <code>P1.product.xmi</code></p>
+
+  <h2>Selected feature hierarchy</h2>
+  <ul class="feature-tree">
+    <li><details open><summary><code>ACC</code></summary><ul><li><details><summary><code>SensorConfiguration</code></summary><ul><li><code>RadarOnly</code></li></ul></details></li><li><details><summary><code>ECUConfiguration</code></summary><ul><li><code>StandardECU</code></li></ul></details></li><li><details><summary><code>Diagnostics</code></summary><ul><li><code>StandardDiag</code></li></ul></details></li><li><details><summary><code>CoreCapabilities</code></summary><ul><li><code>CruiseControl</code></li><li><code>DistanceKeeping</code></li><li><code>DriverOverride</code></li><li><code>ClusterDisplay</code></li><li><code>AcousticWarning</code></li><li><code>InputValidation</code></li><li><code>StateSupervision</code></li></ul></details></li></ul></details></li>
+  </ul>
+
+  <h2>Operating parameters</h2>
+  <ul>
+    <li>Active speed range: 8–36 m/s</li>
+    <li>Restart policy: <code>None</code></li>
+  </ul>
+
+  <h2>Selected architecture modules</h2>
+  <ul>
+    <li><code>ACCAssets::ACCController</code></li>
+    <li><code>ACCAssets::Monitor</code></li>
+    <li><code>ACCAssets::HMI</code></li>
+  </ul>
+
+  <h2>Channel monitors</h2>
+  <table>
+    <thead>
+      <tr><th>Monitor ID</th><th>Channel</th><th>Confidence check</th><th>Threshold</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>monitor-radarFront</code></td>
+        <td><code>radarFront</code></td>
+        <td>false</td>
+        <td>Not set</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Driver displays and warnings</h2>
+  <ul>
+    <li>Cluster display</li>
+    <li>Acoustic warning</li>
+  </ul>
+  
+    <h2>Applicable requirements</h2>
+  <p>18 requirements apply to this product.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Requirement ID</th>
+        <th>Applicability condition</th>
+        <th>Binding and target channel</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>ACC-01</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-02</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-03</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-04</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-05</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-06</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-07</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-08</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-09</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-10</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-11</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-12</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-24</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-25</code></td>
+        <td><code>¬StopAndGo</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-26</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-31</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-32</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+      <tr>
+        <td><code>ACC-33</code></td>
+        <td><code>true</code></td>
+        <td>
+          —
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
+

@@ -1,0 +1,152 @@
+﻿{
+    "transformation":  {
+                           "path":  "models/ecore/rules.etl",
+                           "sha256":  "C88EB5A992A1C70B6DC5C4D3D8074242F890DB31C51647D9605E8C7479D3C526"
+                       },
+    "products":  [
+                     {
+                         "productId":  "P1",
+                         "monitors":  [
+                                          {
+                                              "monitorId":  "monitor-radarFront",
+                                              "channelId":  "radarFront",
+                                              "confidenceCheckEnabled":  false,
+                                              "threshold":  null
+                                          }
+                                      ],
+                         "files":  [
+                                       {
+                                           "role":  "product",
+                                           "path":  "models/ecore/P1.product.xmi",
+                                           "sha256":  "47F391004DD4D9F42C54C14F964E3BD549EF6DF6B031B1FA0C5DD54C8DA498D5"
+                                       },
+                                       {
+                                           "role":  "sysml",
+                                           "path":  "models/sysml/P1.product.sysml",
+                                           "sha256":  "36D7A2309DBA3EBE3747EBC773D2A94EE9A131E1EF85C0A1D8466243D25BFEEB"
+                                       },
+                                       {
+                                           "role":  "html",
+                                           "path":  "docs/products/P1.documentation.html",
+                                           "sha256":  "5FD29ED229F22790B7373CFD819E7478A451A357743EC3B0532BDD1E62BB5A7A"
+                                       },
+                                       {
+                                           "role":  "svg",
+                                           "path":  "docs/products/P1.structure.svg",
+                                           "sha256":  "9135D885C8470B0AAAFAF607C0104E842FE71B2BDA74698E6C1D86DE535ED5A4"
+                                       }
+                                   ]
+                     },
+                     {
+                         "productId":  "P2",
+                         "monitors":  [
+                                          {
+                                              "monitorId":  "monitor-radarFront",
+                                              "channelId":  "radarFront",
+                                              "confidenceCheckEnabled":  false,
+                                              "threshold":  null
+                                          }
+                                      ],
+                         "files":  [
+                                       {
+                                           "role":  "product",
+                                           "path":  "models/ecore/P2.product.xmi",
+                                           "sha256":  "2844C0453EB274FEBC75FB14CE55B7377671848D204F6C1D87592B45B7B9578C"
+                                       },
+                                       {
+                                           "role":  "sysml",
+                                           "path":  "models/sysml/P2.product.sysml",
+                                           "sha256":  "8CC8FF27ABE8217C070B964DFC14539D8718A0363FCBAB9D7216F2AB08A437CD"
+                                       },
+                                       {
+                                           "role":  "html",
+                                           "path":  "docs/products/P2.documentation.html",
+                                           "sha256":  "B0E91E3C370AFCD9692F3692E5B787E803443B10F24B89464E3E8B0C4879FD95"
+                                       },
+                                       {
+                                           "role":  "svg",
+                                           "path":  "docs/products/P2.structure.svg",
+                                           "sha256":  "D3C9A7E5B902CB064CDDBB028D4FEE4ACF0AFB2F27F2B8D628E3EAD0301F512C"
+                                       }
+                                   ]
+                     },
+                     {
+                         "productId":  "P3",
+                         "monitors":  [
+                                          {
+                                              "monitorId":  "monitor-radarFront",
+                                              "channelId":  "radarFront",
+                                              "confidenceCheckEnabled":  false,
+                                              "threshold":  null
+                                          },
+                                          {
+                                              "monitorId":  "monitor-cameraFront",
+                                              "channelId":  "cameraFront",
+                                              "confidenceCheckEnabled":  true,
+                                              "threshold":  0.75
+                                          }
+                                      ],
+                         "files":  [
+                                       {
+                                           "role":  "product",
+                                           "path":  "models/ecore/P3.product.xmi",
+                                           "sha256":  "F21BE7A725509DC2683024298407B2511D638E1DAEB65C3724FA696829953F79"
+                                       },
+                                       {
+                                           "role":  "sysml",
+                                           "path":  "models/sysml/P3.product.sysml",
+                                           "sha256":  "0AF1371BEABD63DD0B9497574F18893C0877123F3D90231BB98EB41C91B9E9BD"
+                                       },
+                                       {
+                                           "role":  "html",
+                                           "path":  "docs/products/P3.documentation.html",
+                                           "sha256":  "7C864A53E91A9B729A61E63696FF92529FD8B4BB6C2CF67FE699543F4F2B7C8B"
+                                       },
+                                       {
+                                           "role":  "svg",
+                                           "path":  "docs/products/P3.structure.svg",
+                                           "sha256":  "9282AF583572350C4CB3FB66E8544AE4C99E89028C8E80039928E06656124CC4"
+                                       }
+                                   ]
+                     },
+                     {
+                         "productId":  "P4",
+                         "monitors":  [
+                                          {
+                                              "monitorId":  "monitor-radarFront",
+                                              "channelId":  "radarFront",
+                                              "confidenceCheckEnabled":  false,
+                                              "threshold":  null
+                                          },
+                                          {
+                                              "monitorId":  "monitor-cameraFront",
+                                              "channelId":  "cameraFront",
+                                              "confidenceCheckEnabled":  true,
+                                              "threshold":  0.75
+                                          }
+                                      ],
+                         "files":  [
+                                       {
+                                           "role":  "product",
+                                           "path":  "models/ecore/P4.product.xmi",
+                                           "sha256":  "9B258E849D243DE974CB86FF57D31092C9FD44ADB1FE5C13BB8A3D4212BBFAA0"
+                                       },
+                                       {
+                                           "role":  "sysml",
+                                           "path":  "models/sysml/P4.product.sysml",
+                                           "sha256":  "7B6E9CFBB98C93A5D4987992076DF1C5047FDB687B7BD5389CA14DFF7CDA2323"
+                                       },
+                                       {
+                                           "role":  "html",
+                                           "path":  "docs/products/P4.documentation.html",
+                                           "sha256":  "26E350EE5DF962F8183386A91182098935308A9971D929DCF1E727C805A9A642"
+                                       },
+                                       {
+                                           "role":  "svg",
+                                           "path":  "docs/products/P4.structure.svg",
+                                           "sha256":  "FB3E1C194A953C08499FB436655733273FB1445CE224AEA0B2BEE4AD2BA2F3B1"
+                                       }
+                                   ]
+                     }
+                 ]
+}

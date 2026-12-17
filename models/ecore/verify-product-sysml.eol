@@ -1,0 +1,286 @@
+var products = Product!ACCProduct.all;
+if (products.size() <> 1) {
+    throw "Expected one ACCProduct in the input XMI.";
+}
+
+var product = products.first();
+var sysmlUri = Product.resource.getURI().trimSegments(2)
+    .appendSegment("sysml")
+    .appendSegment(product.productId + ".product.sysml");
+
+var sysml = Product.resource.getResourceSet().getResource(sysmlUri, true);
+if (not sysml.getErrors().isEmpty()) {
+    throw "Could not read " + sysmlUri + ": " + sysml.getErrors();
+}
+
+var vehicles = sysml.getContents().asSequence()
+    .closure(e | e.eContents())
+    .select(e | e.eClass().getName() == "PartUsage"
+        and e.getDeclaredName() == "vehicleACC");
+
+if (vehicles.size() <> 1) {
+    throw "Expected one vehicleACC in " + sysmlUri
+        + ", found " + vehicles.size();
+}
+
+var expected = new Map;
+expected.put("productId", product.productId);
+expected.put("restartPolicy", product.restartPolicy.getLiteral());
+expected.put("minActiveSpeedMps", product.minActiveSpeedMps);
+expected.put("maxActiveSpeedMps", product.maxActiveSpeedMps);
+
+var checked = new Set;
+var attributes = vehicles.first().getOwnedFeature()
+    .select(f | f.eClass().getName() == "AttributeUsage");
+
+for (attribute in attributes) {
+    var redefinitions = attribute.getOwnedRedefinition();
+    if (redefinitions.size() == 1) {
+        var name = redefinitions.first().getRedefinedFeature().getDeclaredName();
+
+        if (expected.keySet().includes(name)) {
+            if (checked.includes(name)) {
+                throw product.productId + ": duplicate attribute " + name;
+            }
+
+            var values = attribute.eContents()
+                .select(e | e.eClass().getName() == "FeatureValue");
+            if (values.size() <> 1) {
+                throw product.productId + ": expected one value for " + name;
+            }
+
+            var expression = values.first().getValue();
+            var actual;
+            if (expression.eClass().getName() == "FeatureReferenceExpression") {
+                actual = expression.getReferent().getName();
+            } else {
+                actual = expression.eGet(
+                    expression.eClass().getEStructuralFeature("value"));
+            }
+
+            if (actual <> expected.get(name)) {
+                throw product.productId + " | " + name
+                    + " | XMI=" + expected.get(name) + " | SysML=" + actual;
+            }
+            checked.add(name);
+        }
+    }
+}
+
+for (name in expected.keySet()) {
+    if (not checked.includes(name)) {
+        throw product.productId + ": missing SysML attribute " + name;
+    }
+}
+
+var parts = vehicles.first().getOwnedFeature()
+    .select(f | f.eClass().getName() == "PartUsage");
+
+var actualAssets = new Bag;
+var actualMonitors = new Map;
+
+for (part in parts) {
+    var typings = part.getOwnedTyping();
+    if (typings.size() == 1) {
+        var typeName = typings.first().getType().getQualifiedName();
+
+        if (typeName.startsWith("ACCAssets::")) {
+            actualAssets.add(typeName);
+        }
+
+        if (typeName == "ACCProductStructure::ChannelMonitor") {
+            var fields = part.monitorValues();
+
+            if (not fields.containsKey("channelId")) {
+                throw product.productId + ": missing channelId on a SysML monitor.";
+            }
+
+            var channel = fields.get("channelId");
+            if (actualMonitors.containsKey(channel)) {
+                throw product.productId + ": duplicate SysML monitor for " + channel;
+            }
+            actualMonitors.put(channel, fields);
+        }
+    }
+}
+
+if (actualAssets <> product.selectedAssetNames.asBag()) {
+    throw product.productId + " | module mismatch | XMI="
+        + product.selectedAssetNames + " | SysML=" + actualAssets;
+}
+
+if (actualMonitors.size() <> product.channelMonitors.size()) {
+    throw product.productId + " | monitor count mismatch | XMI="
+        + product.channelMonitors.size() + " | SysML=" + actualMonitors.size();
+}
+
+for (monitor in product.channelMonitors) {
+    var channel = monitor.channelId;
+    if (not actualMonitors.containsKey(channel)) {
+        throw product.productId + ": missing SysML monitor for " + channel;
+    }
+
+    var fields = actualMonitors.get(channel);
+    var expectedFields = new Map;
+    expectedFields.put("monitorId", monitor.monitorId);
+    expectedFields.put("confidenceCheckEnabled", monitor.confidenceCheckEnabled);
+
+    var thresholdFeature = monitor.eClass().getEStructuralFeature("threshold");
+    if (monitor.eIsSet(thresholdFeature)) {
+        expectedFields.put("threshold", monitor.threshold);
+    } else if (fields.containsKey("threshold")) {
+        throw product.productId + " | " + channel + ": unexpected threshold value.";
+    }
+
+    for (name in expectedFields.keySet()) {
+        if (not fields.containsKey(name)) {
+            throw product.productId + " | " + channel + ": missing " + name;
+        }
+        if (fields.get(name) <> expectedFields.get(name)) {
+            throw product.productId + " | " + channel + " | " + name
+                + " | XMI=" + expectedFields.get(name)
+                + " | SysML=" + fields.get(name);
+        }
+    }
+}
+
+var vehicle = vehicles.first();
+var xmiHmi = product.hmi;
+
+if (xmiHmi.isUndefined()) {
+    throw product.productId + ": missing HMI in the source XMI.";
+}
+if (xmiHmi.clusterDisplay.isUndefined() or xmiHmi.acousticWarning.isUndefined()) {
+    throw product.productId + ": missing mandatory HMI element in the source XMI.";
+}
+
+var hmiPart = vehicle.requiredRedefinedPart("hmi");
+var clusterPart = hmiPart.requiredRedefinedPart("clusterDisplay");
+var acousticPart = hmiPart.requiredRedefinedPart("acousticWarning");
+var hudPart = hmiPart.requiredRedefinedPart("headUpDisplay");
+var referencePart = hmiPart.requiredRedefinedPart("vibrationService");
+var servicePart = vehicle.requiredRedefinedPart("steeringWheelVibrationService");
+
+hmiPart.checkPresence(true);
+clusterPart.checkPresence(true);
+acousticPart.checkPresence(true);
+hudPart.checkPresence(xmiHmi.headUpDisplay.isDefined());
+
+var hasService = product.steeringWheelVibrationService.isDefined();
+var hasReference = xmiHmi.vibrationService.isDefined();
+
+if (hasService <> hasReference) {
+    throw product.productId + ": inconsistent vibration service in the source XMI.";
+}
+if (hasReference and xmiHmi.vibrationService <> product.steeringWheelVibrationService) {
+    throw product.productId + ": XMI HMI references a different service.";
+}
+
+referencePart.checkPresence(hasReference);
+servicePart.checkPresence(hasService);
+
+var bindings = vehicle.getOwnedFeature()
+    .select(f | f.eClass().getName() == "BindingConnectorAsUsage");
+
+if (hasService) {
+    if (bindings.size() <> 1) {
+        throw product.productId + ": expected one HMI binding, found " + bindings.size();
+    }
+
+    var ends = bindings.first().getRelatedFeature();
+    if (ends.size() <> 2 or not ends.includes(servicePart)) {
+        throw product.productId + ": binding does not reach the product vibration service.";
+    }
+
+    var hmiEnds = ends.select(e | e <> servicePart);
+    if (hmiEnds.size() <> 1) {
+        throw product.productId + ": expected one HMI-side binding endpoint.";
+    }
+
+    var path = hmiEnds.first().getChainingFeature();
+    if (path.size() <> 2) {
+        throw product.productId + ": expected a two-part HMI endpoint path.";
+    }
+    if (path.first() <> hmiPart or path.last() <> referencePart) {
+        throw product.productId + ": binding endpoint differs from hmi.vibrationService.";
+    }
+} else if (not bindings.isEmpty()) {
+    throw product.productId + ": unexpected HMI binding.";
+}
+
+("PASS: " + product.productId
+    + " | modules=" + actualAssets.size()
+    + " | monitors=" + actualMonitors.size()
+    + " | HUD=" + xmiHmi.headUpDisplay.isDefined()
+    + " | vibrationBindings=" + bindings.size()).println();
+
+operation Any monitorValues() {
+    var fields = new Map;
+    var attributes = self.getOwnedFeature()
+        .select(f | f.eClass().getName() == "AttributeUsage");
+
+    for (attribute in attributes) {
+        var redefinitions = attribute.getOwnedRedefinition();
+        if (redefinitions.size() == 1) {
+            var name = redefinitions.first().getRedefinedFeature().getDeclaredName();
+            var values = attribute.eContents()
+                .select(e | e.eClass().getName() == "FeatureValue");
+
+            if (values.size() == 1) {
+                var literal = values.first().getValue();
+                var valueFeature = literal.eClass().getEStructuralFeature("value");
+                if (valueFeature.isUndefined()) {
+                    throw "Expected a literal value for monitor attribute " + name;
+                }
+                fields.put(name, literal.eGet(valueFeature));
+            } else if (values.size() > 1) {
+                throw "Multiple values for monitor attribute " + name;
+            }
+        }
+    }
+    return fields;
+}
+
+operation Any requiredRedefinedPart(featureName : String) {
+    var candidates = self.getOwnedFeature()
+        .select(f | f.eClass().getName() == "PartUsage")
+        .select(f | f.getOwnedRedefinition().size() == 1)
+        .select(f | f.getOwnedRedefinition().first()
+            .getRedefinedFeature().getDeclaredName() == featureName);
+
+    if (candidates.size() <> 1) {
+        throw "Expected one redefinition of " + featureName
+            + ", found " + candidates.size();
+    }
+    return candidates.first();
+}
+
+operation Any checkPresence(present : Boolean) {
+    var expectedCount = 0;
+    if (present) {
+        expectedCount = 1;
+    }
+
+    var name = self.getOwnedRedefinition().first()
+        .getRedefinedFeature().getDeclaredName();
+    var ranges = self.getOwnedMember()
+        .select(m | m.eClass().getName() == "MultiplicityRange");
+
+    if (ranges.size() <> 1) {
+        throw name + ": expected one explicit multiplicity range.";
+    }
+
+    var bounds = ranges.first().getOwnedMember();
+    if (bounds.size() <> 1) {
+        throw name + ": expected a single literal bound.";
+    }
+
+    var bound = bounds.first();
+    if (bound.eClass().getName() <> "LiteralInteger") {
+        throw name + ": expected an integer multiplicity.";
+    }
+    if (bound.getValue() <> expectedCount) {
+        throw name + ": expected [" + expectedCount + "], found ["
+            + bound.getValue() + "].";
+    }
+}

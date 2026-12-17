@@ -1,0 +1,148 @@
+[%
+var modules = Catalog!s_module.all;
+var validators = Decisions!s_validator.all;
+var failurePolicies = Decisions!s_onFailure.all;
+if (failurePolicies.size() != 1) {
+    throw "Expected one binding validation failure policy.";
+}
+if (failurePolicies.first().value != "stopBeforeTransformation") {
+    throw "Unsupported binding validation failure policy.";
+}
+
+var ruleLists = Catalog!l_rules.all;
+var decisionLists = Decisions!l_decisions.all;
+
+if (modules.size() != 1 or validators.size() != 1) {
+    throw "Expected one transformation module and one binding validator.";
+}
+if (ruleLists.size() != 1 or decisionLists.size() != 1) {
+    throw "Expected one rules list and one decisions list.";
+}
+
+var rules = ruleLists.first().value;
+var resolvedRules = new Sequence;
+
+for (decision in decisionLists.first().value) {
+    var ruleId = decision.se_ruleId.value;
+    var matches = rules.select(rule | rule.se_id.value == ruleId);
+
+    if (matches.size() != 1) {
+        throw "Expected one catalog entry for " + ruleId
+            + ", found " + matches.size();
+    }
+
+    resolvedRules.add(matches.first());
+}
+%]
+<project name="acc-derivation" default="derive" basedir="../..">
+    <property name="model.dir" location="models/ecore"/>
+    <fail unless="run.properties"
+          message="Specify the profile file with -Drun.properties=models/ecore/P3.run.properties"/>
+    <property file="${run.properties}"/>
+    <fail unless="variant.model" message="Missing property: variant.model"/>
+    <fail if="product.id" message="product.id must come from the VRM."/>
+    <fail if="diagnostic.feature" message="diagnostic.feature must come from the VRM."/>
+
+    <exec executable="powershell.exe" dir="${basedir}"
+          failonerror="true" logError="true"
+          outputproperty="vrm.properties.text">
+        <arg value="-NoProfile"/>
+        <arg value="-NonInteractive"/>
+        <arg value="-ExecutionPolicy"/>
+        <arg value="RemoteSigned"/>
+        <arg value="-File"/>
+        <arg file="${basedir}/models/variability/read-vrm-diagnostic.ps1"/>
+        <arg value="-Path"/>
+        <arg file="${variant.model}"/>
+        <arg value="-AsAntProperties"/>
+        <arg value="-MapPath"/>
+        <arg file="./models/variability/feature_asset_map.json"/>
+        <arg value="-CatalogPath"/>
+        <arg file="./models/ecore/ACC_assets.xmi"/>
+    </exec>
+
+    <loadproperties>
+        <string value="${vrm.properties.text}"/>
+    </loadproperties>
+    <target name="show-plan">
+        <echo message="Transformation module: [%=modules.first().value%]"/>
+        <echo message="Binding validator: [%=validators.first().value%]"/>
+[% for (rule in resolvedRules) { %]
+        <echo message="[%=rule.se_id.value%]: [%=rule.se_sourceType.value%] -> [%=rule.se_targetType.value%]"/>
+[% } %]
+    </target>
+    <target name="validate-bindings">
+        <fail unless="domain.model" message="Missing domain.model"/>
+        <fail unless="bindings.model" message="Missing bindings.model"/>
+        <fail unless="product.model" message="Missing product.model"/>
+        <fail unless="product.id" message="Missing product.id"/>
+        <fail unless="diagnostic.feature" message="Missing diagnostic.feature"/>
+        <fail unless="selected.assets" message="Missing resolved architecture assets."/>
+        <fail unless="selected.features" message="Missing selected features from the VRM."/>
+        <fail unless="selected.feature.nodes" message="Missing selected feature hierarchy."/>
+        <fail unless="restart.policy" message="Missing derived restart policy."/>
+        <fail unless="stop.and.go" message="Missing StopAndGo selection."/>
+        <fail unless="hmi.head.up.display" message="Missing HeadUpDisplay selection."/>
+        <fail unless="hmi.haptic.warning" message="Missing HapticWarning selection."/>
+        
+        <echo message="VRM selection: ${product.id} | ${diagnostic.feature}"/>
+
+        <epsilon.emf.loadModel name="Domain"
+            modelFile="${domain.model}"
+            metamodelFile="${model.dir}/ACCDomain.ecore"
+            read="true" store="false"/>
+
+        <epsilon.emf.loadModel name="Bindings"
+            modelFile="${bindings.model}"
+            metamodelFile="${model.dir}/Binding.ecore"
+            read="true" store="false"/>
+
+        <epsilon.evl src="${model.dir}/[%=validators.first().value%]"
+                     failOnErrors="true">
+            <model ref="Domain"/>
+            <model ref="Bindings"/>
+            <parameter name="selectedDiagnostic" value="${diagnostic.feature}"/>
+        </epsilon.evl>
+    </target>
+
+    <target name="derive" depends="validate-bindings">
+        <echo message="Deriving ${product.id} into ${product.model}"/>
+
+        <epsilon.emf.loadModel name="Product"
+            modelFile="${product.model}"
+            metamodelFile="${model.dir}/Product.ecore"
+            read="false" store="false"/>
+
+        <epsilon.etl src="${model.dir}/[%=modules.first().value%]">
+            <model ref="Domain"/>
+            <model ref="Bindings"/>
+            <model ref="Product"/>
+            <parameter name="productId" value="${product.id}"/>
+            <parameter name="selectedDiagnostic" value="${diagnostic.feature}"/>
+            <parameter name="selectedAssets" value="${selected.assets}"/>
+            <parameter name="selectedFeatures" value="${selected.features}"/>
+            <parameter name="selectedFeatureNodes" value="${selected.feature.nodes}"/>
+            <parameter name="restartPolicyName" value="${restart.policy}"/>
+            <parameter name="stopAndGoSelection" value="${stop.and.go}"/>
+            <parameter name="headUpDisplaySelection" value="${hmi.head.up.display}"/>
+            <parameter name="hapticWarningSelection" value="${hmi.haptic.warning}"/>
+        </epsilon.etl>
+
+        <epsilon.disposeModels/>
+        
+        <exec executable="powershell.exe" dir="${basedir}" failonerror="true">
+            <arg value="-NoProfile"/>
+            <arg value="-NonInteractive"/>
+            <arg value="-ExecutionPolicy"/>
+            <arg value="RemoteSigned"/>
+            <arg value="-File"/>
+            <arg file="${basedir}/models/variability/write-applicable-requirements.ps1"/>
+            <arg value="-BaselinePath"/>
+            <arg file="${basedir}/docs/ACC_Product_Line_Baseline_Specification.md"/>
+            <arg value="-ProductPath"/>
+            <arg file="${product.model}"/>
+            <arg value="-BindingsPath"/>
+            <arg file="${bindings.model}"/>
+        </exec>
+    </target>
+</project>

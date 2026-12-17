@@ -42,18 +42,18 @@ for (channel in sourceVehicle.getOwnedFeature()
     ("SysML | " + values.get("channelId") + " | " +
         values.get("kind") + " | " + values.get("supportsConfidence")).println();
     var outChannel = new Generated!SensorChannel;
-	outChannel.channelId = values.get("channelId");
-	outChannel.supportsConfidence = values.get("supportsConfidence");
-	
-	var kindType = outChannel.eClass().getEStructuralFeature("kind").getEType();
-	var kindLiteral = kindType.getEEnumLiteralByLiteral(values.get("kind"));
-	
-	if (kindLiteral.isUndefined()) {
-	    throw "Unknown sensor kind: " + values.get("kind");
-	}
-	
-	outChannel.kind = kindLiteral.getInstance();
-	outVehicle.sensorChannels.add(outChannel);
+  outChannel.channelId = values.get("channelId");
+  outChannel.supportsConfidence = values.get("supportsConfidence");
+  
+  var kindType = outChannel.eClass().getEStructuralFeature("kind").getEType();
+  var kindLiteral = kindType.getEEnumLiteralByLiteral(values.get("kind"));
+  
+  if (kindLiteral.isUndefined()) {
+      throw "Unknown sensor kind: " + values.get("kind");
+  }
+  
+  outChannel.kind = kindLiteral.getInstance();
+  outVehicle.sensorChannels.add(outChannel);
 }
 
 Generated.resource.save(Map{"SCHEMA_LOCATION" = true});

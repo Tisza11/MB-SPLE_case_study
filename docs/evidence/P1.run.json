@@ -1,0 +1,53 @@
+﻿{
+    "productId":  "P1",
+    "check":  "restored-baseline",
+    "baseline":  {
+                     "path":  "docs/evidence/threshold-before.json",
+                     "sha256":  "AD9A046CDD2BCFFBB87B862ED9B0C7F754F279AF576282FCF7B9A5FF7ACBBD79"
+                 },
+    "profileInputs":  {
+                          "runProperties":  {
+                                                "path":  "models/ecore/P1.run.properties",
+                                                "sha256":  "DECE3BA709F5BA5A9F952D508158ED06E0A80757D5E02763FB51BD33436B1CBA"
+                                            },
+                          "variant":  {
+                                          "path":  "models/variability/P1.vrm",
+                                          "sha256":  "EB8A66BE6C198538907C636AD41A589D4DFBE8A582B6E7A20D0695DE7F388BB0"
+                                      },
+                          "domain":  {
+                                         "path":  "models/ecore/P1.domain.xmi",
+                                         "sha256":  "168C631E5921391E68AD0BC11B72A9A7D7E37E07D30871C1F45D5B155B15F0A9"
+                                     },
+                          "bindings":  {
+                                           "path":  "models/ecore/P1.bindings.xmi",
+                                           "sha256":  "8FB47E58DCC50F7CA0A6E1910D17F2821F9636F8CA15217F945647FD7C32F123"
+                                       }
+                      },
+    "transformation":  {
+                           "path":  "models/ecore/rules.etl",
+                           "sha256":  "AE2592E3C8A250612BBD7A41C17A711E15E074ECFFB1F587DE3D5C5A834CB759"
+                       },
+    "outputs":  [
+                    {
+                        "role":  "product",
+                        "path":  "models/ecore/P1.product.xmi",
+                        "sha256":  "47F391004DD4D9F42C54C14F964E3BD549EF6DF6B031B1FA0C5DD54C8DA498D5"
+                    },
+                    {
+                        "role":  "sysml",
+                        "path":  "models/sysml/P1.product.sysml",
+                        "sha256":  "36D7A2309DBA3EBE3747EBC773D2A94EE9A131E1EF85C0A1D8466243D25BFEEB"
+                    },
+                    {
+                        "role":  "html",
+                        "path":  "docs/products/P1.documentation.html",
+                        "sha256":  "5FD29ED229F22790B7373CFD819E7478A451A357743EC3B0532BDD1E62BB5A7A"
+                    },
+                    {
+                        "role":  "svg",
+                        "path":  "docs/products/P1.structure.svg",
+                        "sha256":  "9135D885C8470B0AAAFAF607C0104E842FE71B2BDA74698E6C1D86DE535ED5A4"
+                    }
+                ],
+    "status":  "baseline-hashes-match"
+}

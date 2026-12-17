@@ -1,0 +1,13 @@
+rule ProductDocumentation
+    transform product : Product!ACCProduct {
+
+    template : "product-documentation.egl"
+    target : "../../docs/products/" + product.productId + ".documentation.html"
+}
+
+rule ProductStructureView
+    transform product : Product!ACCProduct {
+
+    template : "product-structure-svg.egl"
+    target : "../../docs/products/" + product.productId + ".structure.svg"
+}

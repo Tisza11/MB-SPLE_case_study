@@ -13,7 +13,11 @@ The case study focuses on deriving product-specific structural models.
 Lane centering and curve adaptation are potential extensions beyond the
 current scope.
 
-## D2 – Domain models and model exchange
+## D1 — Baseline specification
+
+The [ACC Product Line Baseline Specification](docs/ACC_Product_Line_Baseline_Specification.md) defines the common behavior, profile decisions, applicability rules and acceptance criteria.
+
+## D2 — Domain models and model exchange
 
 D2 defines the shared ACC domain concepts in SysML v2 and the EMF
 schemas for domain data, feature bindings, product models, and rule
@@ -42,6 +46,8 @@ from valid to invalid.
 
 `parameter_rules.json` defines how to derive `RestartPolicy` from the
 `StopAndGo` and `AutoResume` selections of a valid configuration.
+
+The table gives the expected restart policy for the two feature selections in each profile.
 
 | Reference profile | StopAndGo | AutoResume | Expected RestartPolicy |
 | --- | --- | --- | --- |
@@ -109,8 +115,7 @@ signal an interruption through steering-wheel vibration.
 
 ## Reference configurations
 
-The four configurations illustrate how different products can be derived
-from shared model assets and derivation rules.
+The table summarizes the architectural expectations in the baseline for each profile. The generated structures and observed checks are described separately below.
 
 | Configuration | Focus | Expected result in the derived model |
 | --- | --- | --- |
@@ -119,16 +124,32 @@ from shared model assets and derivation rules.
 | P3 Fusion | Radar and camera sensing with channel-specific diagnostics | The model includes radar and camera adapters and a `HighPerfECU`. In this reference configuration, `EnhancedDiag` is bound to `cameraFront`. |
 | P4 Connected | Integration with an external update service | The model includes an `UpdateManager` connected to the external update service, along with the required `EventRecorder`. |
 
-## Planned outputs
+## Product derivation and observed outputs
 
-Each reference configuration is expected to yield a SysML v2 structural
-product model, a structural view, and accompanying documentation. The
-evaluation will check the expected components, parameter values, and bindings
-in the derived models.
+The four evaluated pure::variants configurations were exported as P1–P4 VRM
+files. The PowerShell scripts under `models/variability/` read configuration
+data and resolve selected assets, the restart policy and applicable
+requirements. The family workflow uses an Ant plan and Epsilon transformations
+to produce the profile-specific models.
 
-The requirements and reference configurations are defined in the
-[ACC Product Line Baseline Specification](docs/ACC_Product_Line_Baseline_Specification.md),
-version 0.7.
+For each profile, inspect the product XMI in `models/ecore/`, its SysML v2
+structural model in `models/sysml/`, and its HTML documentation and SVG
+structural view in `docs/products/`. The P3 binding check can be followed
+from the [domain mapping](docs/mapping.md) to the camera monitor.
+
+## Evaluation evidence
+
+In the controlled change to the transformation, the configured confidence
+threshold increased from 0.7 to 0.75. The comparison identified changes
+for the P3 and P4 camera monitors. Radar thresholds remained unset in all
+four products. Product XMI, SysML, HTML and SVG outputs were unchanged for
+P1 and P2 and changed for P3 and P4. See [derivation evidence](docs/evidence/).
+
+The [Cameo comparison](models/cameo/README.md) examines two representations
+of the same P3 diagnostic decision. In Direct, the presence condition is
+documented on the camera monitor's confidence check. In Clean, the B0
+dependency identifies EnhancedDiag and cameraFront as model elements.
+The comparison was inspected separately from the executable derivation.
 
 ## Abbreviations
 

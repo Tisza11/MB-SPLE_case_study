@@ -6,6 +6,33 @@
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="channelMonitors" lowerBound="1"
         upperBound="2" eType="#//ChannelMonitor" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="selectedAssetNames" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="selectedFeatureNames" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="selectedFeatureNodes" upperBound="-1"
+        eType="#//SelectedFeatureNode" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="applicableRequirements" upperBound="-1"
+        eType="#//ApplicableRequirement" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="restartPolicy" lowerBound="1" unsettable="true"
+        eType="#//RestartPolicy"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="minActiveSpeedMps" lowerBound="1" unsettable="true"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="maxActiveSpeedMps" lowerBound="1" unsettable="true"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="hmi" lowerBound="1"
+        eType="#//HMIManager" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="steeringWheelVibrationService"
+        eType="#//SteeringWheelVibrationService" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ChannelMonitor">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="monitorId" lowerBound="1"
@@ -15,5 +42,61 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="confidenceCheckEnabled"
         lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="threshold" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDoubleObject"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="RestartPolicy">
+    <eLiterals name="None" value="0" literal="None"/>
+    <eLiterals name="ManualConfirm" value="1" literal="ManualConfirm"/>
+    <eLiterals name="AutoWindowThenConfirm" value="2" literal="AutoWindowThenConfirm"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="HMIManager">
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="clusterDisplay" lowerBound="1"
+        eType="#//ClusterDisplay" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="acousticWarning" lowerBound="1"
+        eType="#//AcousticWarning" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="headUpDisplay"
+        eType="#//HeadUpDisplay" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="vibrationService"
+        eType="#//SteeringWheelVibrationService"/>
+    </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ClusterDisplay"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AcousticWarning"/>
+  <eClassifiers xsi:type="ecore:EClass" name="HeadUpDisplay"/>
+  <eClassifiers xsi:type="ecore:EClass" name="SteeringWheelVibrationService"/>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="SelectedFeatureNode">
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="sourceId" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="name" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="parent" eType="#//SelectedFeatureNode"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="ApplicableRequirement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="requirementId" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="applicability" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference"
+        name="bindingReferences" upperBound="-1"
+        eType="#//RequirementBindingReference" containment="true"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="RequirementBindingReference">
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="bindingId" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute"
+        name="targetChannelId" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
 </ecore:EPackage>

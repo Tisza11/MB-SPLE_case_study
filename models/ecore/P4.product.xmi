@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<product:ACCProduct xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:product="urn:mb-sple:acc:product" xsi:schemaLocation="urn:mb-sple:acc:product Product.ecore" productId="P4" restartPolicy="AutoWindowThenConfirm" minActiveSpeedMps="0" maxActiveSpeedMps="36">
+  <channelMonitors monitorId="monitor-radarFront" channelId="radarFront" />
+  <channelMonitors monitorId="monitor-cameraFront" channelId="cameraFront" confidenceCheckEnabled="true" threshold="0.7" />
+  <selectedAssetNames>ACCAssets::ACCController</selectedAssetNames>
+  <selectedAssetNames>ACCAssets::Monitor</selectedAssetNames>
+  <selectedAssetNames>ACCAssets::HMI</selectedAssetNames>
+  <selectedAssetNames>ACCAssets::StopGo</selectedAssetNames>
+  <selectedAssetNames>ACCAssets::Fusion</selectedAssetNames>
+  <selectedAssetNames>ACCAssets::Recorder</selectedAssetNames>
+  <selectedAssetNames>ACCAssets::Update</selectedAssetNames>
+  <selectedFeatureNames>ACC</selectedFeatureNames>
+  <selectedFeatureNames>SensorConfiguration</selectedFeatureNames>
+  <selectedFeatureNames>RadarCamera</selectedFeatureNames>
+  <selectedFeatureNames>ECUConfiguration</selectedFeatureNames>
+  <selectedFeatureNames>HighPerfECU</selectedFeatureNames>
+  <selectedFeatureNames>Diagnostics</selectedFeatureNames>
+  <selectedFeatureNames>EnhancedDiag</selectedFeatureNames>
+  <selectedFeatureNames>CoreCapabilities</selectedFeatureNames>
+  <selectedFeatureNames>CruiseControl</selectedFeatureNames>
+  <selectedFeatureNames>DistanceKeeping</selectedFeatureNames>
+  <selectedFeatureNames>DriverOverride</selectedFeatureNames>
+  <selectedFeatureNames>ClusterDisplay</selectedFeatureNames>
+  <selectedFeatureNames>AcousticWarning</selectedFeatureNames>
+  <selectedFeatureNames>InputValidation</selectedFeatureNames>
+  <selectedFeatureNames>StateSupervision</selectedFeatureNames>
+  <selectedFeatureNames>StopAndGo</selectedFeatureNames>
+  <selectedFeatureNames>AutoResume</selectedFeatureNames>
+  <selectedFeatureNames>HeadUpDisplay</selectedFeatureNames>
+  <selectedFeatureNames>HapticWarning</selectedFeatureNames>
+  <selectedFeatureNames>EventRecorder</selectedFeatureNames>
+  <selectedFeatureNames>OTAUpdate</selectedFeatureNames>
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iwhnTALqctUfrrbfu" name="ACC" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iZUNfxbycQzVJQbbO" name="SensorConfiguration" parent="//@selectedFeatureNodes.0" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iiQCdL1pn9qNzkXhw" name="RadarCamera" parent="//@selectedFeatureNodes.1" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iu6xC_MJJGlQY1JFy" name="ECUConfiguration" parent="//@selectedFeatureNodes.0" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/ixyN-VJlh4qULJAAn" name="HighPerfECU" parent="//@selectedFeatureNodes.3" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iq-g4fkbzRr-Ik_Dq" name="Diagnostics" parent="//@selectedFeatureNodes.0" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iRMwAps4VyU8X9qJV" name="EnhancedDiag" parent="//@selectedFeatureNodes.5" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iWV6-k7Xtzsv6aSdi" name="CoreCapabilities" parent="//@selectedFeatureNodes.0" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iYnR_BCjuunkJBPpR" name="CruiseControl" parent="//@selectedFeatureNodes.7" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/ilVJTbNz_Ua_ibdkt" name="DistanceKeeping" parent="//@selectedFeatureNodes.7" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/i6dnJMiVJFtB2kwz9" name="DriverOverride" parent="//@selectedFeatureNodes.7" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/imdwtxAsAg-Y1pTjP" name="ClusterDisplay" parent="//@selectedFeatureNodes.7" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iQPH3wnwpOPDdNC3m" name="AcousticWarning" parent="//@selectedFeatureNodes.7" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iaNM71hdhDAtf-yHD" name="InputValidation" parent="//@selectedFeatureNodes.7" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iLndu8RduulARfK6k" name="StateSupervision" parent="//@selectedFeatureNodes.7" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iw6vpKEMYpIJIWmXc" name="StopAndGo" parent="//@selectedFeatureNodes.0" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iutGzKXD_aJ3Menvf" name="AutoResume" parent="//@selectedFeatureNodes.0" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iVLLet2bjTHpizjIc" name="HeadUpDisplay" parent="//@selectedFeatureNodes.0" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iBBSFJPmeweBcJmAv" name="HapticWarning" parent="//@selectedFeatureNodes.0" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/if_76U-HwSi64VGha" name="EventRecorder" parent="//@selectedFeatureNodes.0" />
+  <selectedFeatureNodes sourceId="ivYPx7DLBK6fNNhr8/iVKq2udMyGw4saqmj" name="OTAUpdate" parent="//@selectedFeatureNodes.0" />
+  <hmi vibrationService="//@steeringWheelVibrationService">
+    <clusterDisplay />
+    <acousticWarning />
+    <headUpDisplay />
+  </hmi>
+  <steeringWheelVibrationService />
+  <applicableRequirements requirementId="ACC-01" applicability="true" />
+  <applicableRequirements requirementId="ACC-02" applicability="true" />
+  <applicableRequirements requirementId="ACC-03" applicability="true" />
+  <applicableRequirements requirementId="ACC-04" applicability="true" />
+  <applicableRequirements requirementId="ACC-05" applicability="true" />
+  <applicableRequirements requirementId="ACC-06" applicability="true" />
+  <applicableRequirements requirementId="ACC-07" applicability="true" />
+  <applicableRequirements requirementId="ACC-08" applicability="true" />
+  <applicableRequirements requirementId="ACC-09" applicability="true" />
+  <applicableRequirements requirementId="ACC-10" applicability="true" />
+  <applicableRequirements requirementId="ACC-11" applicability="true" />
+  <applicableRequirements requirementId="ACC-12" applicability="true" />
+  <applicableRequirements requirementId="ACC-13" applicability="StopAndGo" />
+  <applicableRequirements requirementId="ACC-15" applicability="AutoResume" />
+  <applicableRequirements requirementId="ACC-16" applicability="StopAndGo" />
+  <applicableRequirements requirementId="ACC-17" applicability="RadarCamera" />
+  <applicableRequirements requirementId="ACC-18" applicability="EnhancedDiag ∧ bound(channel, EnhancedDiag)">
+    <bindingReferences bindingId="B0" targetChannelId="cameraFront" />
+  </applicableRequirements>
+  <applicableRequirements requirementId="ACC-19" applicability="HeadUpDisplay" />
+  <applicableRequirements requirementId="ACC-20" applicability="HapticWarning" />
+  <applicableRequirements requirementId="ACC-21" applicability="EventRecorder" />
+  <applicableRequirements requirementId="ACC-22" applicability="OTAUpdate" />
+  <applicableRequirements requirementId="ACC-23" applicability="OTAUpdate" />
+  <applicableRequirements requirementId="ACC-24" applicability="true" />
+  <applicableRequirements requirementId="ACC-26" applicability="true" />
+  <applicableRequirements requirementId="ACC-27" applicability="StopAndGo" />
+  <applicableRequirements requirementId="ACC-28" applicability="StopAndGo" />
+  <applicableRequirements requirementId="ACC-29" applicability="OTAUpdate" />
+  <applicableRequirements requirementId="ACC-30" applicability="StopAndGo" />
+  <applicableRequirements requirementId="ACC-31" applicability="true" />
+  <applicableRequirements requirementId="ACC-32" applicability="true" />
+  <applicableRequirements requirementId="ACC-33" applicability="true" />
+</product:ACCProduct>

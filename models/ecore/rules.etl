@@ -1,7 +1,4 @@
 pre {
-    // Explicit inputs for the first P3 trial.
-    var productId = "P3";
-    var selectedDiagnostic = "EnhancedDiag";
     var confidenceThreshold = 0.7d;
 
     var bindingSets = Bindings!BindingSet.all;
@@ -19,6 +16,99 @@ rule VehicleContextToProduct
     to product : Product!ACCProduct {
 
     product.productId = productId;
+    
+    var policyType = product.eClass()
+        .getEStructuralFeature("restartPolicy").getEType();
+    var policyLiteral = policyType.getEEnumLiteralByLiteral(restartPolicyName);
+
+    if (policyLiteral.isUndefined()) {
+        throw "Unknown RestartPolicy literal: " + restartPolicyName;
+    }
+
+    product.restartPolicy = policyLiteral.getInstance();
+    
+    if (stopAndGoSelection == "true") {
+        product.minActiveSpeedMps = 0;
+    } else if (stopAndGoSelection == "false") {
+        product.minActiveSpeedMps = 8;
+    } else {
+        throw "Invalid StopAndGo selection: " + stopAndGoSelection;
+    }
+
+    product.maxActiveSpeedMps = 36;
+    
+    if (headUpDisplaySelection <> "true" and headUpDisplaySelection <> "false") {
+        throw "Invalid HeadUpDisplay selection: " + headUpDisplaySelection;
+    }
+    if (hapticWarningSelection <> "true" and hapticWarningSelection <> "false") {
+        throw "Invalid HapticWarning selection: " + hapticWarningSelection;
+    }
+
+    var hmi = new Product!HMIManager;
+    product.hmi = hmi;
+    hmi.clusterDisplay = new Product!ClusterDisplay;
+    hmi.acousticWarning = new Product!AcousticWarning;
+
+    if (headUpDisplaySelection == "true") {
+        hmi.headUpDisplay = new Product!HeadUpDisplay;
+    }
+
+    if (hapticWarningSelection == "true") {
+        var vibrationService = new Product!SteeringWheelVibrationService;
+        product.steeringWheelVibrationService = vibrationService;
+        hmi.vibrationService = vibrationService;
+    }
+    
+    for (assetName in selectedAssets.split(",")) {
+        product.selectedAssetNames.add(assetName);
+    }
+    
+    for (featureName in selectedFeatures.split(",")) {
+        product.selectedFeatureNames.add(featureName);
+    }
+    
+    var nodesById = new Map;
+    var parentIds = new Map;
+    var roots = new Sequence;
+
+    for (record in selectedFeatureNodes.split(";")) {
+        var fields = record.split("~");
+        if (fields.size() < 2 or fields.size() > 3) {
+            throw "Invalid feature node record: " + record;
+        }
+
+        var sourceId = fields.at(0);
+        if (nodesById.containsKey(sourceId)) {
+            throw "Duplicate feature node ID: " + sourceId;
+        }
+
+        var node = new Product!SelectedFeatureNode;
+        node.sourceId = sourceId;
+        node.name = fields.at(1);
+
+        product.selectedFeatureNodes.add(node);
+        nodesById.put(sourceId, node);
+
+        if (fields.size() == 3) {
+            parentIds.put(sourceId, fields.at(2));
+        } else {
+            roots.add(node);
+        }
+    }
+
+    if (roots.size() <> 1) {
+        throw "Expected one selected feature root, found " + roots.size();
+    }
+
+    for (childId in parentIds.keySet()) {
+        var parentId = parentIds.get(childId);
+        if (not nodesById.containsKey(parentId)) {
+            throw "Unresolved parent " + parentId + " for feature " + childId;
+        }
+
+        var childNode = nodesById.get(childId);
+        childNode.parent = nodesById.get(parentId);
+    }
 
     for (channel in vehicle.sensorChannels) {
         product.channelMonitors.add(

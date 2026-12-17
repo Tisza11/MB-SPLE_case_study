@@ -1,0 +1,15 @@
+{
+  "module": "rules.etl",
+  "rules": [
+    {
+      "id": "VehicleContextToProduct",
+      "sourceType": "Domain!VehicleContext",
+      "targetType": "Product!ACCProduct"
+    },
+    {
+      "id": "SensorChannelToMonitor",
+      "sourceType": "Domain!SensorChannel",
+      "targetType": "Product!ChannelMonitor"
+    }
+  ]
+}

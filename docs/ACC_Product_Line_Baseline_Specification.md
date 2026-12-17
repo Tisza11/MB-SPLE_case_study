@@ -8,6 +8,8 @@ This specification defines the scope, requirements, and acceptance conditions fo
 
 The case study covers an ACC product line with four reference configurations (P1–P4). Each product is to have a SysML v2 structural model, a structural view, and accompanying documentation. Lane centering (`LaneCentering`) and curve adaptation (`CurveAdaptation`) are possible extensions with reserved interface points. Controller code, physical vehicle simulation, certification, and raw sensor processing are outside the current scope. A UML class diagram would require a separate mapping and verification if it became a required output.
 
+The table records the approved decisions that govern all four profiles.
+
 | Decision | Approved baseline |
 | --- | --- |
 | J1 | `ACTIVE` indicates that the ACC has active control authority. Without `StopAndGo`, an active session transitions to `SUSPENDED` below 8 m/s with a distinct reason. |
@@ -18,6 +20,8 @@ The case study covers an ACC product line with four reference configurations (P1
 | J6 | Pedal override leads to `SUSPENDED`. Throttle release can lead to a conditional return after coasting without an ACC braking request. Manual suspension and invalid required inputs lead to `UNAVAILABLE`. |
 
 When project material conflicts, apply approved project decisions first, followed by this specification, the process and coverage plan, and earlier experiments. The derivation must follow the approved decisions through explicit rules. The speed boundaries, timings, and recovery policies are design choices for this case study. The [references](#11-references-revision-history-and-notation) provide the methodological basis.
+
+The diagram identifies the ACC inputs and shows where the speed reference and driver feedback are sent.
 
 ```mermaid
 flowchart TD
@@ -30,6 +34,8 @@ flowchart TD
 ## 2. Reference products and common core
 
 All configurations share `CruiseControl`, `DistanceKeeping`, `DriverOverride`, `ClusterDisplay`, `AcousticWarning`, input validation, and ACC state supervision. The profile IDs identify reference examples. Requirement applicability and derivation rules are evaluated from configuration choices and bindings, independently of profile IDs.
+
+The table compares the selected features and operating range across the four reference configurations.
 
 | Characteristic | P1 Highway | P2 Traffic | P3 Fusion | P4 Connected |
 | --- | --- | --- | --- | --- |
@@ -46,6 +52,8 @@ All configurations share `CruiseControl`, `DistanceKeeping`, `DriverOverride`, `
 | `OTAUpdate` | No | No | No | Yes |
 | Active speed range (m/s) | [8, 36] | [0, 36] | [0, 36] | [0, 36] |
 
+The expected structural consequences of those selections are listed by product below.
+
 | Product | Expected structural result |
 | --- | --- |
 | P1 Highway | No `StopGoCoordinator`. |
@@ -60,6 +68,8 @@ These are expected derivation results. The total number of valid configurations 
 - **Sensing and platform.** Select exactly one of `RadarOnly` and `RadarCamera`, and exactly one of `StandardECU` and `HighPerfECU`. The radar is present in every configuration. `RadarCamera` adds a camera channel and requires a fusion asset.
 - **Driving capabilities.** `StopAndGo` and `AutoResume` are optional, subject to the feature constraints. The active speed profile (highway or full range) and `restartPolicy` are derived from the selected capabilities.
 - **Diagnostics and output.** Select exactly one of `StandardDiag` and `EnhancedDiag`. `HeadUpDisplay`, `HapticWarning`, `EventRecorder`, and `OTAUpdate` are optional, subject to the constraints below. `HeadUpDisplay` and `HapticWarning` can be selected independently. `EnhancedDiag` requires at least one valid local binding.
+
+The rules below distinguish configuration checks from derived parameters.
 
 | ID | Rule | Evaluation |
 | --- | --- | --- |
@@ -79,6 +89,8 @@ These are expected derivation results. The total number of valid configurations 
 ## 4. Input and output contracts
 
 A tick lasts 100 ms. Transitions use the input snapshot taken at the beginning of the tick. The resulting state determines the output. “Current tick” and “next tick” deadlines refer to the end of the respective tick.
+
+The following contracts define the signals and concepts used by the state model.
 
 | Input, output, or concept | Contract |
 | --- | --- |
@@ -110,6 +122,8 @@ G = enabled ∧ requiredInputsValid ∧ activeRange(vEgo)
 
 Accept `engage` when `G` is true, the external handshake fault has cleared, and at `vEgo = 0` both `StopAndGo` and brake hold are available. In an enabled state other than `OFF`, `cancel` latches `manualPause` even if a simultaneous fault takes priority. Disabling the ACC or accepting an `engage` clears the latch.
 
+Read the transition table in priority order when several guards hold during the same tick.
+
 | Priority | Source | Event or guard | Target and action |
 | --- | --- | --- | --- |
 | 0 | Any | `enabled = false` | `OFF`. Clear manual pause and armed return after throttle override. |
@@ -139,6 +153,8 @@ Restart eligibility requires `G`, `holdAccepted`, `targetDeparted`, `targetPrese
 
 If the target disappears or changes in `HOLD`, remain in `HOLD`, set `autoBlocked = true`, clear `targetDeparted`, and show `RESTART_CONFIRMATION_REQUIRED`. Manual `resume` becomes possible after valid identification and departure of the target. Restart requires a target for both the automatic and `resume` paths. If no target is present, the driver can move off manually or override the ACC and then issue a new `engage`.
 
+The table assigns each step of the brake-hold interaction to the ACC or the platform.
+
 | Step | ACC and platform responsibilities |
 | --- | --- |
 | Entry to `HOLD` | The ACC issues `holdRequest(requestId)`. The platform replies with `holdAccepted` or `holdRejected` by the end of the next tick. Restart waits for acceptance. |
@@ -153,6 +169,8 @@ The platform's brake-hold and release handshake is separate from longitudinal sp
 ## 7. Normative requirements for common behavior
 
 The applicability predicate determines which products receive each requirement. `true` means every valid configuration. Interpret the requirements with Sections 4–6 and decisions J1–J6.
+
+The following register associates each common requirement with its applicability predicate.
 
 | ID | Applicability | Requirement |
 | --- | --- | --- |
@@ -176,6 +194,8 @@ The applicability predicate determines which products receive each requirement. 
 | `ACC-33` | `true` | While manual pause is latched, the ACC system SHALL remain UNAVAILABLE until it accepts a new engage under Section 5 or the system is switched off. |
 
 ## 8. Normative requirements for variable behavior
+
+The following requirements apply when their feature or binding predicates hold for a product.
 
 | ID | Applicability | Requirement |
 | --- | --- | --- |
@@ -201,6 +221,8 @@ OTA installation is handled by an external service. It returns `Accepted` or `Re
 
 In FieSta, a binding has the form `B = [E, F]`, where `E` is a concrete model element and `F` is a feature (X1, section 5.2.1, PDF page 148). The P3 binding comparison uses the same feature selection for both cases.
 
+The table compares the target channel and the resulting diagnostic configuration in each binding case.
+
 | Case | Local binding | `radarFront` | `cameraFront` |
 | --- | --- | --- | --- |
 | B0, P3 reference configuration | `[vehicle.cameraFront, EnhancedDiag]` | Basic validation | Basic validation and confidence check |
@@ -209,6 +231,8 @@ In FieSta, a binding has the form `B = [E, F]`, where `E` is a concrete model el
 The `EnhancedDiag` binding enables the confidence check without a separate `ConfidenceCheck` feature. Constraint `C_ED` has `M = SensorChannel` and `F = EnhancedDiag`. The target must be an available and confidence-capable channel of the product. Limit the binding to one per channel. `EnhancedDiag` requires at least one binding, and `StandardDiag` uses none. The radar adapter must provide normalized confidence when bound. The global count and capability predicates adapt the FieSta `C = [M, F, A, D]` constraint for this case study (X1, sections 5.2.2–5.2.4).
 
 Each accepted binding yields a target `ChannelMonitor` with `confidenceCheckEnabled = true` and `threshold = 0.7`. Its trace refers to the binding, `C_ED`, and ACC-18. Common validation continues on all channels. D5 defines the operation, D6 defines the binding-dependent guard, D7 prepares the executable family plan, and A4 applies it to the product.
+
+The table identifies which information is supplied as input and which results the derivation must produce.
 
 | Origin | Manually provided | What counts as a derivation result |
 | --- | --- | --- |
@@ -224,6 +248,8 @@ A1 provides the context and channel inventory. Validate the inventory against th
 
 When `HapticWarning` is selected, include the relationship between `HMIManager` and the platform service that vibrates the steering wheel (ACC-20).
 
+The diagram shows the intended structural paths from sensor channels through control and diagnostics to the platform and driver interfaces.
+
 ```mermaid
 flowchart TD
     sensor["SensorChannel (1–2 radar or camera adapters)"] --> perception["Perception / target selection"]
@@ -236,6 +262,8 @@ flowchart TD
     hmi --> logging["EventRecorder / UpdateManager"]
     stopgo["StopGoCoordinator"] --> vehicle
 ```
+
+The requirements below define the acceptance criteria for derivation.
 
 | ID | Requirement |
 | --- | --- |
@@ -266,6 +294,8 @@ The case-study outputs are a SysML v2 model that can be read back in the native 
 
 ### Notation
 
+The notation used in the requirements and constraint registers is summarized below.
+
 | Notation | Meaning |
 | --- | --- |
 | Rxx | Project work product, possibly comprising multiple files. |
@@ -280,6 +310,8 @@ R and C are project identifiers. For example, R04 is produced in the D3 extensio
 ## Appendix A. Work products R00–R15
 
 File names are planned implementation names. P1 is used as the file-name example for all four profiles. Edit the native model as the source of truth and produce its verified export from that model.
+
+The table maps work-product identifiers to their planned files and roles in the process.
 
 | ID / phase | Work product | Planned files and status |
 | --- | --- | --- |
@@ -301,6 +333,8 @@ File names are planned implementation names. P1 is used as the file-name example
 | R15 / A4 | Trace and run evidence | `P1.trace.json`, `P1.run.json`. Origins in rules, assets, requirements, and bindings plus input and output versions and statuses. Use no separate creation date. |
 
 ## Appendix B. Constraint register
+
+Use the register below to locate the source and evaluation of each constraint.
 
 | ID | Constraint | Source and evaluation |
 | --- | --- | --- |
@@ -341,6 +375,8 @@ The primary work environment is Windows with local file exchange. pure::variants
 Epsilon supports validation, transformation, and documentation. The ACC EVL, ETL, and EGL rules, pure::variants export, SysML–EMF adapter, and D7 compiler require project implementation. The E0 pilot is intended to verify the exact build, plugin access, and view export. The Windows workflow can run without a parallel Debian environment. EML is the Epsilon model-merging language. Use the planned project manifest format in R01.
 
 ## Abbreviations
+
+The table expands the abbreviations used throughout this specification.
 
 | Abbreviation | Meaning |
 | --- | --- |

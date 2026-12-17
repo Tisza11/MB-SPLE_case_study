@@ -1,0 +1,70 @@
+package [%=product.productId%]Product {
+    private import ACCProductStructure::*;
+
+    part vehicleACC : ACCProduct {
+        attribute redefines productId = "[%=product.productId%]";
+        attribute redefines restartPolicy = RestartPolicy::[%=product.restartPolicy.getLiteral()%];
+        attribute redefines minActiveSpeedMps = [%=product.minActiveSpeedMps%];
+        attribute redefines maxActiveSpeedMps = [%=product.maxActiveSpeedMps%];
+
+[% for (assetName in product.selectedAssetNames) { %]
+        part module[%=assetName.split("::").last()%] : [%=assetName%];
+[% } %]
+        part redefines channelMonitors[[%=product.channelMonitors.size()%]];
+
+[% for (monitor in product.channelMonitors) { %]
+        part monitor_[%=monitor.channelId%] : ChannelMonitor[1] subsets channelMonitors {
+            attribute redefines monitorId = "[%=monitor.monitorId%]";
+            attribute redefines channelId = "[%=monitor.channelId%]";
+            attribute redefines confidenceCheckEnabled = [%=monitor.confidenceCheckEnabled%];
+[% if (monitor.eIsSet(monitor.eClass().getEStructuralFeature("threshold"))) { %]
+            attribute redefines threshold[1] = [%=monitor.threshold%];
+[% } else { %]
+            attribute redefines threshold[0];
+[% } %]
+        }
+[% } %]
+
+[%
+var hmi = product.hmi;
+if (hmi.isUndefined()) {
+    throw "Missing HMI in " + product.productId;
+}
+if (hmi.clusterDisplay.isUndefined() or hmi.acousticWarning.isUndefined()) {
+    throw "Missing mandatory HMI element in " + product.productId;
+}
+
+var service = product.steeringWheelVibrationService;
+var hasService = service.isDefined();
+var hasReference = hmi.vibrationService.isDefined();
+
+if (hasService <> hasReference) {
+    throw "Inconsistent vibration service reference in " + product.productId;
+}
+if (hasReference and hmi.vibrationService <> service) {
+    throw "HMI references a different vibration service in " + product.productId;
+}
+%]
+        part redefines hmi[1] {
+            part redefines clusterDisplay[1];
+            part redefines acousticWarning[1];
+[% if (hmi.headUpDisplay.isDefined()) { %]
+            part redefines headUpDisplay[1];
+[% } else { %]
+            part redefines headUpDisplay[0];
+[% } %]
+[% if (hasReference) { %]
+            ref part redefines vibrationService[1];
+[% } else { %]
+            ref part redefines vibrationService[0];
+[% } %]
+        }
+
+[% if (hasService) { %]
+        part redefines steeringWheelVibrationService[1];
+        bind hmi.vibrationService = steeringWheelVibrationService;
+[% } else { %]
+        part redefines steeringWheelVibrationService[0];
+[% } %]
+    }
+}

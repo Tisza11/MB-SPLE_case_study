@@ -4,6 +4,8 @@ The verified P3 projection transfers the channel inventory from
 `models/sysml/P3.domain.sysml` to `models/ecore/P3.domain.xmi` using
 `models/ecore/ACCDomain.ecore`.
 
+The table pairs each source element with the Ecore feature populated by the projection.
+
 | SysML v2 source | Ecore target | Mapping |
 | --- | --- | --- |
 | `vehicle : VehicleContext` | `VehicleContext` | Create one root object. |
@@ -30,6 +32,8 @@ model to EMF/XMI and the resolution of the B0 feature binding.
    The comparison checks the identifiers, kinds, and confidence
    capabilities of both sensor channels.
 
+The manual reference provides the following expected values for the two channels.
+
 | Channel | Sensor kind | `supportsConfidence` |
 | --- | --- | --- |
 | `radarFront` | `radar` | `false` |
@@ -41,7 +45,7 @@ Observed domain verification output:
 PASS: Both P3 channels match the manual reference.
 ```
 
-3. Run the B0 binding check using the regenerated `P3.domain.xmi`
+Run `models/ecore/verify-p3-binding.eol` using the regenerated `P3.domain.xmi`
    and `P3.bindings.xmi`. The check resolves the `EnhancedDiag`
    binding to `cameraFront` and verifies that the target channel
    supports confidence values.

@@ -7,23 +7,22 @@ pre {
     }
 
     var channels = vehicles.first().sensorChannels;
-    var selectedDiagnostic = "EnhancedDiag"; // D4 test input
 }
 
 context Bindings!BindingSet {
 
-	constraint C08 {
-	    guard : selectedDiagnostic == "EnhancedDiag"
-	    check : self.bindings.exists(b | b.featureId == "EnhancedDiag")
-	    message : "C08: EnhancedDiag requires at least one channel binding."
-	}
-	
-	constraint C09 {
-	    guard : selectedDiagnostic == "StandardDiag"
-	    check : self.bindings.select(b | b.featureId == "EnhancedDiag").isEmpty()
-	    message : "C09: StandardDiag requires zero EnhancedDiag channel bindings."
-	}
-	
+  constraint C08 {
+      guard : selectedDiagnostic == "EnhancedDiag"
+      check : self.bindings.exists(b | b.featureId == "EnhancedDiag")
+      message : "C08: EnhancedDiag requires at least one channel binding."
+  }
+  
+  constraint C09 {
+      guard : selectedDiagnostic == "StandardDiag"
+      check : self.bindings.select(b | b.featureId == "EnhancedDiag").isEmpty()
+      message : "C09: StandardDiag requires zero EnhancedDiag channel bindings."
+  }
+  
     constraint C_ED {
         check : self.enhancedDiagErrors().isEmpty()
         message : "C_ED: " + self.enhancedDiagErrors().concat("; ")

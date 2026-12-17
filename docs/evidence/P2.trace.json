@@ -1,0 +1,74 @@
+﻿{
+    "productId":  "P2",
+    "runRecord":  "docs/evidence/P2.run.json",
+    "scope":  [
+                  "channel monitors",
+                  "selected architecture modules",
+                  "restart policy"
+              ],
+    "sourceDomain":  "models/ecore/P2.domain.xmi",
+    "sourceBindings":  "models/ecore/P2.bindings.xmi",
+    "transformation":  "models/ecore/rules.etl",
+    "targetProduct":  "models/ecore/P2.product.xmi",
+    "monitorDerivations":  [
+                               {
+                                   "monitorId":  "monitor-radarFront",
+                                   "sourceChannelId":  "radarFront",
+                                   "rule":  "SensorChannelToMonitor",
+                                   "selectedDiagnostic":  "StandardDiag",
+                                   "bindingId":  null,
+                                   "requirementId":  null,
+                                   "confidenceCheckEnabled":  false
+                               }
+                           ],
+    "decisionSources":  [
+                            {
+                                "path":  "./models/variability/feature_asset_map.json",
+                                "sha256":  "79D16D8E841F6B58D0D581499503CDBDEDD01616A3287085382DFD272E836055"
+                            },
+                            {
+                                "path":  "./models/ecore/ACC_assets.xmi",
+                                "sha256":  "EDAF4029314AC9C1DD64BE1A5BF627C50C7AAF6E84205B2F759AF4A613DD5B86"
+                            },
+                            {
+                                "path":  "models/variability/parameter_rules.json",
+                                "sha256":  "0E003F1A10F1E78C530DB9CC76E0D1957764F1B98A1B0FB00A72C1BE6AA3BA5B"
+                            }
+                        ],
+    "moduleDerivations":  [
+                              {
+                                  "asset":  "ACCAssets::ACCController",
+                                  "mapping":  "alwaysPresent",
+                                  "sourceFeature":  null
+                              },
+                              {
+                                  "asset":  "ACCAssets::Monitor",
+                                  "mapping":  "alwaysPresent",
+                                  "sourceFeature":  null
+                              },
+                              {
+                                  "asset":  "ACCAssets::HMI",
+                                  "mapping":  "alwaysPresent",
+                                  "sourceFeature":  null
+                              },
+                              {
+                                  "asset":  "ACCAssets::StopGo",
+                                  "mapping":  "whenFeatureSelected",
+                                  "sourceFeature":  "StopAndGo"
+                              },
+                              {
+                                  "asset":  "ACCAssets::Recorder",
+                                  "mapping":  "whenFeatureSelected",
+                                  "sourceFeature":  "EventRecorder"
+                              }
+                          ],
+    "restartDecision":  {
+                            "parameter":  "restartPolicy",
+                            "ruleId":  "C06",
+                            "value":  "ManualConfirm",
+                            "selectedInputs":  {
+                                                   "StopAndGo":  true,
+                                                   "AutoResume":  false
+                                               }
+                        }
+}

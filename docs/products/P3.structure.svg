@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="392" viewBox="0 0 800 392"
+     role="img" aria-labelledby="title">
+  <title id="title">P3 ACC product structure</title>
+  <style>
+    text { font-family: sans-serif; fill: #172936; }
+    .title { font-size: 24px; font-weight: bold; }
+    .heading { font-size: 17px; font-weight: bold; }
+    .item { font-size: 15px; }
+    .detail { font-size: 13px; fill: #405563; }
+    .box { fill: #f5f8fa; stroke: #667e8c; }
+    .service { fill: #e8f4ef; stroke: #286957; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#286957"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="white"/>
+  <text class="title" x="24" y="34">P3 ACC product structure</text>
+  <text class="detail" x="24" y="56">0–36 m/s · ManualConfirm</text>
+
+  <rect class="box" x="24" y="76" width="330" height="192" rx="6"/>
+  <text class="heading" x="40" y="103">Selected modules</text>
+  <text class="item" x="40" y="128">ACCAssets::ACCController</text>
+  <text class="item" x="40" y="152">ACCAssets::Monitor</text>
+  <text class="item" x="40" y="176">ACCAssets::HMI</text>
+  <text class="item" x="40" y="200">ACCAssets::StopGo</text>
+  <text class="item" x="40" y="224">ACCAssets::Fusion</text>
+  <text class="item" x="40" y="248">ACCAssets::Recorder</text>
+
+  <rect class="box" x="380" y="76" width="396" height="152" rx="6"/>
+  <text class="heading" x="396" y="103">Channel monitors</text>
+  <text class="item" x="396" y="128">monitor-radarFront</text>
+  <text class="detail" x="396" y="147">Confidence check: false</text>
+  <text class="item" x="396" y="180">monitor-cameraFront</text>
+  <text class="detail" x="396" y="199">Confidence check: true | Threshold: 0.7</text>
+
+  <rect class="box" x="380" y="248" width="396" height="120" rx="6"/>
+  <text class="heading" x="396" y="275">HMIManager</text>
+  <text class="item" x="396" y="300">ClusterDisplay</text>
+  <text class="item" x="396" y="324">AcousticWarning</text>
+  <text class="item" x="396" y="348">HeadUpDisplay</text>
+
+</svg>

@@ -1,0 +1,6 @@
+rule ProductToSysML
+    transform product : Product!ACCProduct {
+
+    template : "product-to-sysml.egl"
+    target : "../sysml/" + product.productId + ".product.sysml"
+}

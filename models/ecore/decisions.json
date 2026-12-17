@@ -1,0 +1,34 @@
+{
+  "catalog": "catalog.json",
+  "bindingValidation": {
+    "validator": "binding_validation.evl",
+    "requiredConstraints": ["C08", "C09", "C_ED"],
+    "onFailure": "stopBeforeTransformation"
+  },
+  "decisions": [
+  {
+    "ruleId": "VehicleContextToProduct",
+    "apply": "always",
+    "dependencies": [
+      {
+        "ruleId": "SensorChannelToMonitor",
+        "forEach": "source.sensorChannels",
+        "addResultTo": "target.channelMonitors"
+      }
+    ]
+  },
+    {
+      "ruleId": "SensorChannelToMonitor",
+      "apply": "always",
+      "confidenceCheck": {
+        "enabledWhen": {
+          "selectedFeature": "EnhancedDiag",
+          "bindingMatch": {
+            "featureId": "EnhancedDiag",
+            "targetChannelIdEquals": "source.channelId"
+          }
+        }
+      }
+    }
+  ]
+}
